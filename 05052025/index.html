@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 05 2026 ❤️</title>
+  <style>
+    :root{
+      --bg1:#ff7aa2;
+      --bg2:#ffb3c7;
+      --bg3:#ffe3ea;
+      --card: rgba(255,255,255,.16);
+      --card2: rgba(255,255,255,.22);
+      --text:#fff;
+      --shadow: 0 18px 45px rgba(0,0,0,.18);
+      --radius: 24px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; padding:0; min-height:100%; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:var(--text); overflow-x:hidden; }
+    body{
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,.16), transparent 28%),
+        linear-gradient(135deg, var(--bg1), #ff88ad 35%, #ffb0c3 70%, #ffc9d6);
+      background-attachment: fixed;
+    }
+
+    .hidden{ display:none !important; }
+    .container{ width:min(980px, 92vw); margin:0 auto; padding:24px 0 80px; }
+
+    .topbar{
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      position:sticky; top:0; padding:14px 0; z-index:20; backdrop-filter: blur(10px);
+    }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px; text-shadow:0 2px 8px rgba(0,0,0,.1); }
+    .pill{ padding:10px 14px; border:none; border-radius:999px; background: rgba(255,255,255,.2); color:var(--text); box-shadow: var(--shadow); cursor:pointer; transition:.2s ease; font-weight:600; backdrop-filter: blur(8px); }
+    .pill:hover{ transform: translateY(-2px); background: rgba(255,255,255,.28); }
+    .pill:active{ transform: scale(.98); }
+
+    .screen{ min-height: calc(100vh - 84px); display:none; align-items:center; justify-content:center; }
+    .screen.active{ display:flex; }
+
+    .hero{ text-align:center; width:100%; padding:30px 18px 20px; }
+    .title{ font-size: clamp(2rem, 7vw, 4.8rem); line-height:1.05; margin:0 0 12px; text-shadow:0 8px 25px rgba(0,0,0,.14); animation: floaty 4s ease-in-out infinite; }
+    .subtitle{ font-size: clamp(1rem, 2.7vw, 1.2rem); opacity:.95; margin:0 auto 20px; max-width: 650px; line-height:1.7; text-shadow:0 4px 18px rgba(0,0,0,.12); }
+    @keyframes floaty{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-8px); } }
+
+    .panel{ width:100%; background: var(--card); border:1px solid rgba(255,255,255,.2); box-shadow: var(--shadow); border-radius: var(--radius); backdrop-filter: blur(12px); padding:18px; }
+    .hero-grid{ display:grid; grid-template-columns: 1.1fr .9fr; gap:18px; align-items:stretch; margin-top:22px; }
+    @media (max-width: 840px){ .hero-grid{ grid-template-columns: 1fr; } }
+
+    .big-emoji{ font-size: clamp(4rem, 12vw, 7rem); line-height:1; margin-bottom: 10px; filter: drop-shadow(0 12px 16px rgba(0,0,0,.12)); }
+    .card{ background: var(--card2); border:1px solid rgba(255,255,255,.18); border-radius: 22px; padding:16px; box-shadow: var(--shadow); }
+
+    .input{ width:100%; padding:14px 16px; border:none; border-radius: 16px; margin:10px 0; font-size: 16px; outline:none; background: rgba(255,255,255,.92); color:#333; }
+    .btn-row{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:16px; }
+    .btn{ border:none; cursor:pointer; padding:13px 18px; border-radius: 16px; font-size:16px; font-weight:700; transition:.18s ease; box-shadow: 0 12px 25px rgba(0,0,0,.12); }
+    .btn:hover{ transform: translateY(-2px); }
+    .btn:active{ transform: scale(.98); }
+    .btn-primary{ background:#fff; color:#ff5f88; }
+    .btn-soft{ background: rgba(255,255,255,.18); color:#fff; border:1px solid rgba(255,255,255,.22); }
+    .btn-danger{ background:#ff5f88; color:#fff; }
+
+    .small{ font-size:.95rem; opacity:.95; line-height:1.65; }
+    .section{ margin-top:22px; }
+    .section h2{ margin:0 0 10px; font-size: clamp(1.3rem, 3vw, 2rem); }
+    .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    @media (max-width: 840px){ .grid-2{ grid-template-columns:1fr; } }
+
+    .timeline{ display:grid; gap:12px; }
+    .timeline-item{ background: rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:14px 16px; display:flex; gap:14px; align-items:flex-start; }
+    .timeline-dot{ width:14px; height:14px; border-radius:50%; margin-top:6px; background:#fff; box-shadow:0 0 0 5px rgba(255,255,255,.2); flex:0 0 auto; }
+
+    .counter{ display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; text-align:center; }
+    .box{ background: rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:18px; padding:14px 8px; }
+    .num{ font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight:800; }
+    .label{ font-size:.85rem; opacity:.9; }
+    @media (max-width: 540px){ .counter{ grid-template-columns: repeat(2, 1fr); } }
+
+    .gallery{ display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; }
+    @media (max-width: 700px){ .gallery{ grid-template-columns: repeat(2, 1fr); } }
+    .photo{ aspect-ratio: 1/1; border-radius:18px; background: linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,.08)); border:1px dashed rgba(255,255,255,.35); display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; cursor:pointer; transition:.2s ease; }
+    .photo:hover{ transform: scale(1.02); }
+    .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .photo .placeholder{ padding:10px; text-align:center; font-size:.95rem; opacity:.96; }
+
+    .story{ background: rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.18); border-radius: 20px; padding:18px; min-height: 180px; line-height:1.8; }
+    .typing{ font-size: clamp(1.05rem, 2.6vw, 1.2rem); line-height:1.8; white-space:pre-wrap; min-height: 140px; }
+
+    .quiz{ display:grid; gap:12px; }
+    .quiz-q{ background: rgba(255,255,255,.14); border-radius: 18px; padding:16px; }
+    .quiz-q button.selected{ outline: 2px solid rgba(255,255,255,.95); transform: translateY(-1px); }
+    .choice-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; position:relative; min-height:52px; }
+
+    .play-area{ position:relative; min-height: 250px; overflow:hidden; border-radius: 20px; background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.18), transparent 22%), radial-gradient(circle at 70% 70%, rgba(255,255,255,.12), transparent 24%), rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.16); }
+    .game-box{ position:relative; z-index:2; padding:18px; text-align:center; }
+
+    .floating-heart{ position:fixed; pointer-events:none; animation: rise linear forwards; z-index:9999; filter: drop-shadow(0 6px 8px rgba(0,0,0,.12)); }
+    @keyframes rise{ from{ transform: translateY(100vh) scale(.9); opacity:0; } 10%{ opacity:1; } to{ transform: translateY(-15vh) scale(1.4); opacity:0; } }
+
+    .modal{ position:fixed; inset:0; background: rgba(26, 10, 17, .42); display:none; align-items:center; justify-content:center; z-index:20000; padding:20px; }
+    .modal.active{ display:flex; }
+    .modal-card{ width:min(650px, 96vw); background: rgba(255,255,255,.97); color:#333; border-radius: 24px; padding:22px; box-shadow: var(--shadow); position:relative; }
+    .modal-card h3{ margin-top:0; }
+    .close{ position:absolute; right:14px; top:12px; border:none; background:transparent; font-size:26px; cursor:pointer; color:#555; }
+    .footer-note{ margin-top:16px; font-size:.92rem; opacity:.9; text-align:center; }
+    .progress{ height: 10px; border-radius:999px; background: rgba(255,255,255,.2); overflow:hidden; margin:10px 0 16px; }
+    .progress > div{ height:100%; width:0%; background:#fff; border-radius:999px; transition: width .5s ease; }
+    .secret{ border:1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.14); border-radius:20px; padding:16px; margin-top:14px; }
+
+    .floating-bg{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; opacity:.9; }
+    .orb{ position:absolute; border-radius:50%; background: rgba(255,255,255,.11); filter: blur(2px); animation: drift linear infinite; }
+    @keyframes drift{ from{ transform: translateY(0) translateX(0) scale(1); } to{ transform: translateY(-120vh) translateX(60px) scale(1.2); } }
+    .z1{ position:relative; z-index:1; }
+    .type-box{ background: rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.16); border-radius:20px; padding:18px; min-height:160px; }
+    .hint{ font-size:.9rem; opacity:.88; margin-top:8px; }
+  </style>
+</head>
+<body>
+  <div class="floating-bg" id="bg"></div>
+
+  <div class="container z1">
+    <div class="topbar">
+      <div class="brand">❤️ <span id="brandText">05 05 2026</span></div>
+      <button class="pill" id="musicToggle">🎵 Musik Mati</button>
+    </div>
+
+    <section id="screen1" class="screen active">
+      <div class="hero">
+        <div class="big-emoji">💌</div>
+        <h1 class="title">Hai, sayangkuu cintakuu separuh nafaskuuu</h1>
+        <p class="subtitle">
+          Ini hadiah kecil buat satu tahun kita.
+          <br>Buka pelan-pelan ya.
+        </p>
+
+        <div class="panel">
+          <div class="hero-grid">
+            <div class="card">
+              <h2 style="margin-top:0">Isi dulu biar lebih personal</h2>
+              <input id="namaDia" class="input" placeholder="Nama panggilan pasanganmu" />
+              <input id="namaKamu" class="input" placeholder="Nama kamu" />
+              <input id="tanggalJadian" class="input" type="date" />
+              <div class="btn-row">
+                <button class="btn btn-primary" id="startBtn">Masuk ke ceritanya</button>
+                <button class="btn btn-soft" id="sampleBtn">Pakai contoh dulu</button>
+              </div>
+
+            </div>
+
+            <div class="card">
+              <h2 style="margin-top:0">Apa yang ada di dalam?</h2>
+              <div class="small">
+                Ada surat, timeline hubungan, mini game lucu, galeri foto, dan surprise kecil di bagian akhir.
+              </div>
+              <div style="margin-top:14px; font-size:2.2rem;">💗 🎮 📸 ✨</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen2" class="screen">
+      <div class="hero" style="padding-top:10px;">
+        <h1 class="title">Masih mau lanjut? </h1>
+        <p class="subtitle">Kalau iya, berarti kamu siap masuk kejutan berikutnya</p>
+
+        <div class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <h2 style="margin-top:0">Pertanyaan wajib</h2>
+              <p class="small" id="q1Text">Kamu sayang aku gak?</p>
+              <div class="choice-row">
+                <button class="btn btn-primary" onclick="answerQ1(true)">Iya dong ❤️</button>
+                <button class="btn btn-danger" id="q1No">Enggak</button>
+              </div>
+              <div class="hint">Coba kejar tombol “Enggak”.</div>
+            </div>
+
+            <div class="card">
+              <h2 style="margin-top:0">Progress cinta</h2>
+              <div class="progress"><div id="loveProgress"></div></div>
+              <div class="small" id="progressText">0% — masih loading perasaan…</div>
+              <div class="btn-row">
+                <button class="btn btn-primary" data-love-key="add12" onclick="increaseLove(12, this)">Tambah sayang +12</button>
+                <button class="btn btn-soft" data-love-key="add25" onclick="increaseLove(25, this)">Tambah sayang +25</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section card">
+            <h2 style="margin-top:0">Kalimat rahasia</h2>
+            <div class="type-box">
+              <div id="typingArea" class="typing"></div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="goTo(3)">Lanjut ke cerita kita</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen3" class="screen">
+      <div class="hero" style="padding-top:10px;">
+        <h1 class="title">Satu tahun itu lumayan panjang</h1>
+        <p class="subtitle">Makanya kita simpan ceritanya di sini biar bisa dibuka lagi kapan saja.</p>
+
+        <div class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <h2 style="margin-top:0">Countdown kecil</h2>
+              <div class="counter">
+                <div class="box"><div class="num" id="dHari">0</div><div class="label">Hari</div></div>
+                <div class="box"><div class="num" id="dJam">0</div><div class="label">Jam</div></div>
+                <div class="box"><div class="num" id="dMenit">0</div><div class="label">Menit</div></div>
+                <div class="box"><div class="num" id="dDetik">0</div><div class="label">Detik</div></div>
+              </div>
+              <div class="hint">Angka ini dihitung dari tanggal jadian yang sayangnya isi tadi.</div>
+            </div>
+
+            <div class="card">
+              <h2 style="margin-top:0">Timeline singkat</h2>
+              <div class="timeline">
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div><b>Awal kenal</b><br><span class="small">Waktu masih canggung, masih mikir-mikir balas chat, tapi tetap penasaran , yaah namanya juga baru pertama kali jadi manusia.</span></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div><b>Mulai nyaman</b><br><span class="small">Obrolan makin sering, candaan makin aneh, tapi rasanya enak, dan konyol konyol , aja aja ada.</span></div>
+                </div>
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div><b>Sampai hari ini</b><br><span class="small">Masih sama-sama bertahan. Masih sama-sama mau. Selalu mengusahakan berhasil itu.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section card">
+            <h2 style="margin-top:0">Surat yang bisa dibuka</h2>
+            <div class="small">Klik amplopnya nanti muncul pesan yang lebih panjang.</div>
+            <div class="btn-row">
+              <button class="btn btn-primary" onclick="openLetter()">Buka suratnya</button>
+              <button class="btn btn-soft" onclick="goTo(4)">Lanjut ke game</button>
+            </div>
+            <div id="letterBox" class="secret hidden">
+              <b>Untuk <span id="toName">sayangg</span>,</b>
+              <p style="line-height:1.8; margin-bottom:0">
+                Aku mungkin bukan orang yang paling sempurna, paling rapi, atau paling bisa bikin semuanya mulus.
+                Tapi satu hal yang aku tahu pasti, aku serius sama kamu. Satu tahun ini ngajarin banyak hal:
+                cara sabar, cara ngerti, cara berdebat tanpa saling ninggal, dan cara tetap pulang ke satu orang yang sama.
+                Terima kasih sudah jadi tempat nyaman, jadi alasan senyum, dan jadi bagian penting dari hari-hariku.
+                Aku harap kita bukan cuma lewat satu tahun, tapi juga banyak tahun berikutnya, dengan tawa yang lebih banyak,
+                doa yang lebih kuat, dan hati yang tetap saling pilih.
+              </p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="goTo(4)">Lanjut</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen4" class="screen">
+      <div class="hero" style="padding-top:10px;">
+        <h1 class="title">Bagian paling seru: main game</h1>
+        <p class="subtitle">Tenang, game-nya lucu saja. Tidak ada ujian hidup di sini, tidask bikin sakit kepala ji sayang.</p>
+
+        <div class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <h2 style="margin-top:0">Mini game “pilih yang benar”</h2>
+              <div class="play-area" id="playArea">
+                <div class="game-box">
+                  <p id="gameText" class="small" style="font-size:1.05rem">
+                    Pilih jawaban yang paling cocok buat hubungan kita:
+                  </p>
+                  <div class="choice-row" id="gameChoices">
+                    <button class="btn btn-primary" onclick="gameAnswer('A')">Aku pilih kamu terus</button>
+                    <button class="btn btn-soft" onclick="gameAnswer('B')">Kadang pilih kamu, kadang iya juga</button>
+                    <button class="btn btn-danger" onclick="gameAnswer('C')">Aku pilih tidur dulu , tapi tetap pilih aku juga biar tidur.</button>
+                  </div>
+                </div>
+              </div>
+              <div class="hint">Jawaban yang benar memang sengaja dibuat terlalu manis.</div>
+            </div>
+
+            <div class="card">
+              <h2 style="margin-top:0">Love meter</h2>
+              <p class="small">Geser pelan-pelan biar hasilnya berubah.</p>
+              <input type="range" min="0" max="100" value="78" id="loveRange" style="width:100%">
+              <div class="secret" id="meterResult">78% — cukup manis buat bikin senyum sendiri.</div>
+              <div class="btn-row">
+                <button class="btn btn-primary" onclick="randomLove()">Acak hasil</button>
+                <button class="btn btn-soft" onclick="spawnHearts(30)">Ledakkan hati</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section card">
+            <h2 style="margin-top:0">Quiz kecil tentang kita</h2>
+            <div class="quiz">
+              <div class="quiz-q">
+                <b>1. Siapa yang paling sering ngambek duluan?</b>
+                <div class="choice-row">
+                  <button class="btn btn-soft" onclick="quizReply(this,'Pasti kamu, tapi lucu.')">Aku</button>
+                  <button class="btn btn-primary" onclick="quizReply(this,'Iya, kadang emang kamu duluan. Tapi masih sayang kok.')">Dia</button>
+                </div>
+              </div>
+              <div class="quiz-q">
+                <b>2. Kalau lagi marah, paling cocok disuruh apa?</b>
+                <div class="choice-row">
+                  <button class="btn btn-primary" onclick="quizReply(this,'Dikasih waktu sebentar, terus ditanya baik-baik.')">Tenang dulu</button>
+                  <button class="btn btn-soft" onclick="quizReply(this,'Dibawain cemilan lalu selesai damainya.')">Kasih snack</button>
+                </div>
+              </div>
+              <div class="quiz-q">
+                <b>3. Rencana terbaik buat anniv?</b>
+                <div class="choice-row">
+                  <button class="btn btn-primary" onclick="quizReply(this,'Nonton bareng, ngobrol lama, dan senyum terus.')">Simple tapi manis</button>
+                  <button class="btn btn-soft" onclick="quizReply(this,'Makan enak, foto lucu, lalu jalan santai.')">Makan + foto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="goTo(5)">Lihat galeri</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen5" class="screen">
+      <div class="hero" style="padding-top:10px;">
+        <h1 class="title">Galeri kecil kita</h1>
+
+
+        <div class="panel">
+          <div class="gallery">
+            <div class="photo" onclick="openPhoto('1')">
+              <img src="WhatsApp Image 2026-05-05 at 00.17.05.jpeg" alt="photo 1" />
+            </div>
+            <div class="photo" onclick="openPhoto('2')">
+              <img src="WhatsApp Image 2026-05-05 at 00.17.06 (3).jpeg" alt="photo 2" />
+            </div>
+            <div class="photo" onclick="openPhoto('3')">
+              <img src="WhatsApp Image 2026-05-05 at 00.17.06 (4).jpeg" alt="photo 3" />
+            </div>
+            <div class="photo" onclick="openPhoto('4')">
+              <img src="WhatsApp Image 2026-05-05 at 00.17.06 (5).jpeg" alt="photo 4" />
+            </div>
+            <div class="photo" onclick="openPhoto('5')">
+              <img src="WhatsApp Image 2026-05-05 at 00.17.05 (2).jpeg" alt="photo 5" />
+            </div>
+            <div class="photo" onclick="openPhoto('6')">
+              <img src="WhatsApp Image 2026-05-05 at 00.17.07 (1).jpeg" alt="photo 6" />
+            </div>
+          </div>
+
+          <div class="section card">
+            <h2 style="margin-top:0">Pesan keciilll</h2>
+            <div class="story" id="storyBox">
+              <span id="storyText"></span>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="goTo(6)">Buka penutup</button>
+            <button class="btn btn-soft" onclick="changeStory()">Ganti cerita acak</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen6" class="screen">
+      <div class="hero" style="padding-top:10px;">
+        <h1 class="title">Happy 1st Anniversary ❤️</h1>
+        <p class="subtitle" id="finalSubtitle">
+          Terima kasih sudah ada sejauh ini. Semoga bukan cuma satu tahun yang indah, tapi masih banyak tahun lain yang lebih baik.
+        </p>
+
+        <div class="panel">
+          <div class="grid-2">
+            <div class="card">
+              <h2 style="margin-top:0">Surprise terakhir</h2>
+
+              <div class="btn-row">
+                <button class="btn btn-primary" onclick="showSurprise()">Buka surprise</button>
+                <button class="btn btn-soft" onclick="spawnHearts(50)">Tabur cinta</button>
+              </div>
+              <div id="surpriseBox" class="secret hidden"></div>
+            </div>
+
+            <div class="card">
+              <h2 style="margin-top:0">Tombol terakhir</h2>
+              <p class="small">
+                Kalau sayangnyaa sampai sini, berarti sayangnyaa sudah lihat batas kemampuankuu.
+              </p>
+              <div class="btn-row">
+                <button class="btn btn-primary" onclick="restart()">Ulang dari awal</button>
+                <button class="btn btn-soft" onclick="goTo(2)">Balik ke game</button>
+              </div>
+            </div>
+          </div>
+
+
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="photoModal">
+    <div class="modal-card">
+      <button class="close" onclick="closeModal()">×</button>
+      <h3 id="modalTitle">Foto</h3>
+  
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop autoplay>
+    <source src="Perunggu - Berhasil.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let currentScreen = 1;
+    let loveScore = 78;
+    let nameYou = "kamu";
+    let nameMe = "aku";
+    let anniversaryDate = null;
+    let typingStarted = false;
+    let musicOn = false;
+
+    const typingLines = [
+      "Aku tidak cuma mau satu hari yang manis.\nAku mau hari-hari biasa juga, yang tetap berasa rumah saat kamu ada.",
+      "Terima kasih sudah sabar sama aku,\nterima kasih sudah tetap tinggal,\ndan terima kasih karena bikin semuanya terasa lebih ringan.",
+      "Kalau nanti ada lelah, ada berantem, ada diam-diaman,\nkita semoga tetap ingat satu hal: kita masih saling pilih."
+    ];
+
+    const storyLines = [
+      "Dari yang awalnya cuma chat biasa, sekarang rasanya sudah jauh lebih berarti.",
+      "Kamu punya cara sendiri buat bikin hari yang capek jadi lebih ringan.",
+      "Kalau hubungan ini diibaratkan lagu, mungkin nadanya kadang lucu, kadang ribut, tapi tetap enak didengar, atau mungkin seperti lagu BERHASSIL.",
+      "Satu tahun ini bukan akhir apa-apa. Ini baru pintu kecil menuju banyak cerita setelahnya."
+    ];
+
+    const surpriseLines = [
+      "Kalau aku disuruh jujur, aku masih suka senyum sendiri kalau ingat kamu.",
+      "Aku tidak janji semuanya akan selalu mudah, tapi aku janji akan tetap serius memperjuangkan kita.",
+      "Di antara banyak hal yang datang dan pergi, aku harap kita tetap jadi yang bertahan."
+    ];
+
+    const defaultQuizText = "Pilih jawaban yang paling cocok buat hubungan kita:";
+
+    function goTo(n){
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(`screen${n}`).classList.add("active");
+      currentScreen = n;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if(n === 2 && !typingStarted){
+        startTyping();
+        typingStarted = true;
+      }
+      updateCounter();
+      if(n === 5 && !document.getElementById("storyText").textContent){
+        changeStory();
+      }
+      if(n === 6){
+        document.getElementById("finalSubtitle").textContent = `Terima kasih sudah ada sejauh ini, ${nameYou}. Semoga kita terus jadi cerita yang layak dikenang.`;
+      }
+    }
+
+    function restart(){
+      goTo(1);
+    }
+
+    function setSample(){
+      document.getElementById("namaDia").value = "sayang";
+      document.getElementById("namaKamu").value = "aku";
+      document.getElementById("tanggalJadian").value = new Date().toISOString().slice(0,10);
+    }
+    document.getElementById("sampleBtn").addEventListener("click", setSample);
+
+    document.getElementById("startBtn").addEventListener("click", async () => {
+      const dia = document.getElementById("namaDia").value.trim() || "kamu";
+      const aku = document.getElementById("namaKamu").value.trim() || "aku";
+      const tgl = document.getElementById("tanggalJadian").value;
+
+      nameYou = dia;
+      nameMe = aku;
+      anniversaryDate = tgl ? new Date(tgl + "T00:00:00") : new Date();
+
+      document.getElementById("brandText").textContent = `${nameMe} × ${nameYou}`;
+      document.getElementById("q1Text").textContent = `${nameYou}, kamu sayang ${nameMe} gak?`;
+      document.getElementById("toName").textContent = nameYou;
+      document.getElementById("finalSubtitle").textContent = `Terima kasih sudah ada sejauh ini, ${nameYou}. Semoga kita terus jadi cerita yang layak dikenang.`;
+
+      goTo(2);
+      updateCounter();
+      spawnHearts(18);
+      setTimeout(() => spawnHearts(8), 700);
+    });
+
+    function answerQ1(ok){
+      const text = ok
+        ? `Hehe, jawabannya aman. Berarti ${nameYou} masih pilih ${nameMe}.`
+        : `Waduh, tombol itu mungkin salah pencet ya. Coba sekali lagi 😌`;
+      document.getElementById("gameText").textContent = text;
+      increaseLove(ok ? 14 : 2);
+    }
+
+    const noBtn = document.getElementById("q1No");
+    function moveButton(btn){
+      const parent = btn.parentElement;
+      const x = Math.random() * (Math.max(0, parent.clientWidth - 110));
+      const y = Math.random() * 40;
+      btn.style.position = "absolute";
+      btn.style.left = `${Math.max(0, x)}px`;
+      btn.style.top = `${Math.max(0, y)}px`;
+    }
+    noBtn.addEventListener("mouseenter", () => moveButton(noBtn));
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveButton(noBtn); }, { passive:false });
+
+    function increaseLove(n, btn){
+      if(btn && btn.dataset.used === "1") return;
+      loveScore = Math.min(100, loveScore + n);
+      updateLoveMeter();
+      spawnHearts(Math.max(6, Math.floor(n / 2)));
+      if(btn){
+        btn.dataset.used = "1";
+        btn.disabled = true;
+        btn.textContent = "Sudah dipakai ✅";
+      }
+    }
+
+    function updateLoveMeter(){
+      document.getElementById("loveRange").value = loveScore;
+      document.getElementById("loveProgress").style.width = `${loveScore}%`;
+      let text = "";
+      if(loveScore < 25) text = `${loveScore}% — masih malu-malu tapi sudah senyum.`;
+      else if(loveScore < 50) text = `${loveScore}% — mulai lengket, mulai susah jauh.`;
+      else if(loveScore < 75) text = `${loveScore}% — cukup kuat buat saling ngerti.`;
+      else if(loveScore < 95) text = `${loveScore}% — sudah tingkat serius, tinggal dijaga.`;
+      else text = `${loveScore}% — BERHASIIIIIIIIIIILLLLLLLLLL.`;
+      document.getElementById("progressText").textContent = text;
+      document.getElementById("meterResult").textContent = text;
+    }
+    document.getElementById("loveRange").addEventListener("input", (e) => { loveScore = Number(e.target.value); updateLoveMeter(); });
+
+    function randomLove(){
+      loveScore = Math.floor(60 + Math.random() * 41);
+      updateLoveMeter();
+      if(loveScore > 90) spawnHearts(20);
+    }
+
+    function startTyping(){
+      const area = document.getElementById("typingArea");
+      let lineIndex = 0;
+      let charIndex = 0;
+      area.textContent = "";
+      function type(){
+        if(lineIndex >= typingLines.length){
+          setTimeout(() => { area.textContent += `\n\n— dibuat khusus untuk ${nameYou}`; }, 200);
+          return;
+        }
+        const full = typingLines[lineIndex];
+        if(charIndex < full.length){
+          area.textContent += full.charAt(charIndex);
+          charIndex++;
+          setTimeout(type, 28);
+        } else {
+          area.textContent += "\n\n";
+          lineIndex++;
+          charIndex = 0;
+          setTimeout(type, 600);
+        }
+      }
+      type();
+    }
+
+    function openLetter(){
+      document.getElementById("letterBox").classList.remove("hidden");
+      spawnHearts(14);
+    }
+
+    function changeStory(){
+      const pick = storyLines[Math.floor(Math.random() * storyLines.length)];
+      document.getElementById("storyText").textContent = pick;
+    }
+
+    function showSurprise(){
+      const box = document.getElementById("surpriseBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <b>Surprise untuk ${nameYou}</b>
+        <p style="line-height:1.8; margin-bottom:0">
+          ${surpriseLines[Math.floor(Math.random() * surpriseLines.length)]}
+          <br><br>
+          Kalau kamu baca ini, berarti kamu berhasil sampai bagian paling akhir.
+          Itu artinya kamu benar-benar layak dapat penutup yang pelan-pelan dibangun.
+        </p>
+      `;
+      spawnHearts(24);
+    }
+
+    function openPhoto(id){
+      const title = {
+        "1":"Foto pertama",
+        "2":"Foto kedua",
+        "3":"Foto ketiga",
+        "4":"Slot foto kosong",
+        "5":"Slot foto kosong",
+        "6":"Slot foto kosong"
+      }[id] || "Foto";
+      const text = {
+        "1":"Kalau ini foto kalian, kasih caption lucu biar lebih hidup.",
+        "2":"Bisa diisi momen jalan, makan, atau foto receh.",
+        "3":"Bisa juga dipakai buat foto favorit kalian yang paling berkesan.",
+        "4":"Ganti ini dengan foto yang paling kamu suka.",
+        "5":"Ganti ini dengan foto yang bikin kalian langsung ingat kenangan lama.",
+        "6":"Ganti ini dengan foto penutup yang paling manis."
+      }[id] || "Buat jadi bagian dari cerita kalian.";
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalText").textContent = text;
+      document.getElementById("photoModal").classList.add("active");
+    }
+    function closeModal(){ document.getElementById("photoModal").classList.remove("active"); }
+
+    function quizReply(btn, text){
+      const parent = btn.closest('.quiz-q');
+      const isSelected = btn.classList.contains('selected');
+
+      if(parent){
+        parent.querySelectorAll('button').forEach(b => {
+          if(!b.dataset.originalText){
+            b.dataset.originalText = b.textContent;
+          }
+          b.classList.remove('selected');
+          b.disabled = false;
+          b.style.opacity = '1';
+          if(b.dataset.originalText){
+            b.textContent = b.dataset.originalText;
+          }
+        });
+      }
+
+      if(isSelected){
+        document.getElementById('gameText').textContent = defaultQuizText;
+        return;
+      }
+
+      btn.classList.add('selected');
+      btn.textContent = 'Dipilih ✅';
+      document.getElementById('gameText').textContent = text;
+      spawnHearts(8);
+    }
+
+    function gameAnswer(choice){
+      const msgs = {
+        A: `Jawaban paling aman. Memang cocoknya ${nameMe} pilih ${nameYou} terus.`,
+        B: `Masih bisa diterima, tapi hati kecil tahu jawaban A lebih cocok.`,
+        C: `Waduh, kalau pilih tidur dulu berarti kamu capek. Oke, dimaklumi 😌`
+      };
+      document.getElementById("gameText").textContent = msgs[choice];
+      if(choice === "A") increaseLove(15);
+      if(choice === "B") increaseLove(8);
+      if(choice === "C") increaseLove(2);
+      spawnHearts(choice === "A" ? 16 : 8);
+    }
+
+    function updateCounter(){
+      if(!anniversaryDate) return;
+      const now = new Date();
+      const diff = now - anniversaryDate;
+      const total = Math.max(0, Math.floor(diff / 1000));
+      const days = Math.floor(total / 86400);
+      const hrs = Math.floor((total % 86400) / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+      document.getElementById("dHari").textContent = days;
+      document.getElementById("dJam").textContent = hrs;
+      document.getElementById("dMenit").textContent = mins;
+      document.getElementById("dDetik").textContent = secs;
+    }
+    setInterval(updateCounter, 1000);
+
+    function spawnHearts(count=10){
+      const chars = ["❤️","💗","💘","💞","💖","✨"];
+      for(let i=0;i<count;i++){
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.textContent = chars[Math.floor(Math.random() * chars.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (14 + Math.random()*24) + "px";
+        el.style.animationDuration = (3 + Math.random()*3.5) + "s";
+        el.style.opacity = 0.9;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+      }
+    }
+
+    function buildBackground(){
+      const bg = document.getElementById("bg");
+      for(let i=0;i<18;i++){
+        const orb = document.createElement("div");
+        orb.className = "orb";
+        const size = 40 + Math.random() * 120;
+        orb.style.width = size + "px";
+        orb.style.height = size + "px";
+        orb.style.left = Math.random() * 100 + "vw";
+        orb.style.top = (100 + Math.random() * 80) + "vh";
+        orb.style.animationDuration = (18 + Math.random() * 22) + "s";
+        orb.style.animationDelay = (-Math.random() * 20) + "s";
+        bg.appendChild(orb);
+      }
+    }
+
+    document.getElementById("musicToggle").addEventListener("click", async () => {
+      const audio = document.getElementById("bgMusic");
+      if(!musicOn){
+        try{
+          await audio.play();
+          musicOn = true;
+          document.getElementById("musicToggle").textContent = "🎵 Musik Nyala";
+        }catch(e){
+          document.getElementById("musicToggle").textContent = "⚠️ Tambah music.mp3";
+        }
+      }else{
+        audio.pause();
+        musicOn = false;
+        document.getElementById("musicToggle").textContent = "🎵 Musik Mati";
+      }
+    });
+
+    function autoIntro(){ setTimeout(() => { spawnHearts(12); }, 900); }
+
+    document.getElementById("photoModal").addEventListener("click", (e) => {
+      if(e.target.id === "photoModal") closeModal();
+    });
+
+    document.getElementById("storyText").textContent = "Klik tombol “Ganti cerita acak” untuk memunculkan kalimat yang lain.";
+    document.getElementById('gameText').textContent = defaultQuizText;
+    updateLoveMeter();
+    buildBackground();
+    autoIntro();
+  </script>
+</body>
+</html>
